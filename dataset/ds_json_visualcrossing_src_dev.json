@@ -25,7 +25,7 @@
 			"location": {
 				"type": "HttpServerLocation",
 				"relativeUrl": {
-					"value": "@concat(dataset().city,'/',dataset().date,'?unitGroup=metric&include=days&contentType=json&key=',dataset().apikey)",
+					"value": "@concat(dataset().city,'/',dataset().date,'?unitGroup=metric&include=days&contentType=json&key=',dataset().ApiKey)",
 					"type": "Expression"
 				}
 			}
