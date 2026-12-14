@@ -11,7 +11,8 @@
 					"type": "PipelineReference"
 				},
 				"parameters": {
-					"city": "Brasilia,BR"
+					"city": "Brasilia,BR",
+					"date": "@formatDateTime(trigger().scheduledTime,'yyyy-MM-dd')"
 				}
 			}
 		],
