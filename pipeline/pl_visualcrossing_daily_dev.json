@@ -50,8 +50,14 @@
 						"referenceName": "ds_json_visualcrossing_src_dev",
 						"type": "DatasetReference",
 						"parameters": {
-							"city": "Brasilia,BR",
-							"date": "2026-12-13",
+							"city": {
+								"value": "@pipeline().parameters.city",
+								"type": "Expression"
+							},
+							"date": {
+								"value": "@if(empty(pipeline().parameters.date),formatDateTime(utcNow(),'yyyy-MM-dd'),pipeline().parameters.date)",
+								"type": "Expression"
+							},
 							"ApiKey": {
 								"value": "@activity('get_visualcrossing_api_key').output.value",
 								"type": "Expression"
@@ -88,6 +94,15 @@
 				}
 			}
 		],
+		"parameters": {
+			"city": {
+				"type": "string",
+				"defaultValue": "Brasilia,BR"
+			},
+			"date": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }

@@ -5,12 +5,20 @@
 			"referenceName": "ls_adlsg2_atmos_dev",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"fileName": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Json",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "weather.json",
+				"fileName": {
+					"value": "@dataset().fileName",
+					"type": "Expression"
+				},
 				"folderPath": "visualcrossing",
 				"fileSystem": "atmos-lading-dev-001"
 			}
