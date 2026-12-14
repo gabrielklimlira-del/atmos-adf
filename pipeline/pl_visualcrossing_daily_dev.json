@@ -68,7 +68,13 @@
 				"outputs": [
 					{
 						"referenceName": "ds_json_visualcrossing_landing_dev",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"fileName": {
+								"value": "@concat('weather_',replace(pipeline().parameters.city,',','_'),'_',if(empty(pipeline().parameters.date),formatDateTime(utcNow(),'yyyy-MM-dd'),pipeline().parameters.date),'.json')",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			},
