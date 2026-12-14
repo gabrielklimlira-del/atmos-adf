@@ -5,13 +5,20 @@
 			{
 				"name": "pl_visualcrossing_daily_dev",
 				"type": "Copy",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "get_visualcrossing_api_key",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
 					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
+					"secureOutput": true,
+					"secureInput": true
 				},
 				"userProperties": [],
 				"typeProperties": {
@@ -45,7 +52,10 @@
 						"parameters": {
 							"city": "Brasilia,BR",
 							"date": "2026-12-13",
-							"ApiKey": "PMMHX694P2GE3D3BDJ8BH8U9X"
+							"ApiKey": {
+								"value": "@activity('get_visualcrossing_api_key').output.value",
+								"type": "Expression"
+							}
 						}
 					}
 				],
@@ -55,6 +65,27 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "get_visualcrossing_api_key",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": true,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://kv-atmos-dev-east-2026.vault.azure.net/secrets/visualcrossing-api-key?api-version=7.4",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
 			}
 		],
 		"annotations": []
