@@ -1,0 +1,11 @@
+{
+	"name": "ls_akv_atmos_dev",
+	"properties": {
+		"description": "Conexão com o Key Vault do projeto Atmos",
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://kv-atmos-dev-east-2026.vault.azure.net/"
+		}
+	}
+}
