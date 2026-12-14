@@ -14,6 +14,9 @@
 			},
 			"ApiKey": {
 				"type": "string"
+			},
+			"endDate": {
+				"type": "string"
 			}
 		},
 		"folder": {
@@ -25,7 +28,7 @@
 			"location": {
 				"type": "HttpServerLocation",
 				"relativeUrl": {
-					"value": "@concat(dataset().city,'/',dataset().date,'?unitGroup=metric&include=days&contentType=json&key=',dataset().ApiKey)",
+					"value": "@concat(dataset().city,'/',dataset().date,if(empty(dataset().endDate),'',concat('/',dataset().endDate)),'?unitGroup=metric&include=days&contentType=json&key=',dataset().ApiKey)",
 					"type": "Expression"
 				}
 			}

@@ -1,0 +1,20 @@
+{
+	"name": "pl_visualcrossing_history_dev",
+	"properties": {
+		"parameters": {
+			"city": {
+				"type": "string",
+				"defaultValue": "Brasilia,BR"
+			},
+			"startDate": {
+				"type": "string",
+				"defaultValue": "2026-12-01"
+			},
+			"endDate": {
+				"type": "string",
+				"defaultValue": "2026-12-05"
+			}
+		},
+		"annotations": []
+	}
+}
