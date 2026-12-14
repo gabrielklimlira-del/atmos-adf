@@ -1,0 +1,28 @@
+{
+	"name": "tr_visualcrossing_daily_dev",
+	"properties": {
+		"description": "Ingestão diária de dados meteorológicos",
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_visualcrossing_daily_dev",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"city": "Brasilia,BR"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-12-15T06:00:00",
+				"timeZone": "E. South America Standard Time"
+			}
+		}
+	}
+}
