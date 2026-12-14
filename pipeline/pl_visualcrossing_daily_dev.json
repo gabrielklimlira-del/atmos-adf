@@ -61,7 +61,8 @@
 							"ApiKey": {
 								"value": "@activity('get_visualcrossing_api_key').output.value",
 								"type": "Expression"
-							}
+							},
+							"endDate": "@if(empty(pipeline().parameters.date),formatDateTime(utcNow(),'yyyy-MM-dd'),pipeline().parameters.date)"
 						}
 					}
 				],
