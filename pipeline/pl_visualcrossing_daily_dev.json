@@ -26,6 +26,16 @@
 							"type": "JsonReadSettings"
 						}
 					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings",
+							"filePattern": "arrayOfObjects"
+						}
+					},
 					"enableStaging": false
 				},
 				"inputs": [
@@ -34,8 +44,15 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"city": "Brasilia,BR",
-							"date": "2026-12-13"
+							"date": "2026-12-13",
+							"ApiKey": "PMMHX694P2GE3D3BDJ8BH8U9X"
 						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_landing_dev",
+						"type": "DatasetReference"
 					}
 				]
 			}
