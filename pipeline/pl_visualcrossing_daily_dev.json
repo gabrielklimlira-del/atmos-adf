@@ -1,0 +1,45 @@
+{
+	"name": "pl_visualcrossing_daily_dev",
+	"properties": {
+		"activities": [
+			{
+				"name": "pl_visualcrossing_daily_dev",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET",
+							"requestTimeout": "00:01:40"
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_src_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"city": "Brasilia,BR",
+							"date": "2026-12-13"
+						}
+					}
+				]
+			}
+		],
+		"annotations": []
+	}
+}
