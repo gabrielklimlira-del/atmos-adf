@@ -1,6 +1,109 @@
 {
 	"name": "pl_visualcrossing_history_dev",
 	"properties": {
+		"activities": [
+			{
+				"name": "pl_visualcrossing_daily_dev",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "get_visualcrossing_api_key",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": true,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET",
+							"requestTimeout": "00:01:40"
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings",
+							"filePattern": "arrayOfObjects"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_src_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"city": {
+								"value": "@pipeline().parameters.city",
+								"type": "Expression"
+							},
+							"date": {
+								"value": "@pipeline().parameters.startDate",
+								"type": "Expression"
+							},
+							"ApiKey": {
+								"value": "@activity('get_visualcrossing_api_key').output.value",
+								"type": "Expression"
+							},
+							"endDate": {
+								"value": "@pipeline().parameters.endDate",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_landing_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"fileName": {
+								"value": "@concat('weather_history_',replace(pipeline().parameters.city,',','_'),'_',pipeline().parameters.startDate,'_',pipeline().parameters.endDate,'.json')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "get_visualcrossing_api_key",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": true,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://kv-atmos-dev-east-2026.vault.azure.net/secrets/visualcrossing-api-key?api-version=7.4",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
+			}
+		],
 		"parameters": {
 			"city": {
 				"type": "string",
